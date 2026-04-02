@@ -34,4 +34,28 @@ Sem `.env`, a API usa um segredo JWT apenas para desenvolvimento (veja aviso no 
 ## Produção
 
 - `npm run build` — gera `server/dist` e `client/dist`.
-- Sirva o frontend estático e execute `npm run start -w server` (ou `node server/dist/index.js`) com `CLIENT_URL` apontando para o domínio real do site.
+
+### Deploy (evitar “Exited with status 1”)
+
+É um **monorepo**: o `package-lock.json` fica na **raiz**. Não use só a pasta `server` como raiz no painel sem ajustar o install, ou o build quebra.
+
+**Render (API)** — raiz do repositório:
+
+| Campo | Valor |
+|--------|--------|
+| Root Directory | *(vazio)* ou `.` |
+| Build Command | `npm install && npm run build -w server` |
+| Start Command | `npm run start -w server` |
+
+Opcional: arquivo `render.yaml` na raiz com a mesma lógica. Node **20+** (`engines` no `package.json`).
+
+**Vercel (site)** — raiz do repositório (o `vercel.json` já aponta para o client):
+
+| Campo | Valor |
+|--------|--------|
+| Root Directory | *(vazio)* — use a raiz do repo |
+| Install Command | `npm install` |
+| Build Command | `npm run build -w client` |
+| Output Directory | `client/dist` |
+
+Variável `VITE_API_URL` = URL pública da API (Render), sem barra no final. Na API: `CLIENT_URL` = URL do site (Vercel) e `CROSS_SITE_AUTH=1` se front e API forem domínios diferentes.

@@ -1,6 +1,9 @@
 {
   "name": "maanaim-worship",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "workspaces": [
     "client",
     "server"

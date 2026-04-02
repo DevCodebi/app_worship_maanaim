@@ -1,0 +1,13 @@
+# Blueprint da API (Node) — deploy a partir da RAIZ do repositório.
+# No painel Render: conecte o repo; este arquivo pode ser detectado automaticamente.
+services:
+  - type: web
+    name: maanaim-worship-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build -w server
+    startCommand: npm run start -w server
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
